@@ -2,19 +2,18 @@ Welcome to the pysalREST documentation.  This is documentation of the API, desig
 
 Procedure Endpoints
 
-methods+<br>
-links+<br>
-data+<br>
+methods*<br>
+links*<br>
+data*<br>
 arguments<br>
-   optional_arguments+<br>
-   required_arguments<br>
-response+<br>
+&nbsp;&nbsp;optional_arguments*<br>
+&nbsp;&nbsp;required_arguments<br>
+response*<br>
 status
 
-+ = optional
+&nbsp;* = optional
 
 Data Endpoints<br>
 data/{id}/delete [get]<br>
 data/{id}/json [get]<br>
 data/{id}/fields [get]<br>
-
