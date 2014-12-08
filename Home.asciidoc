@@ -1,0 +1,20 @@
+Welcome to the pysalREST documentation.  This is documentation of the API, design decisions, etc.
+
+Procedure Endpoints
+
+methods+<br>
+links+<br>
+data+<br>
+arguments<br>
+   optional_arguments+<br>
+   required_arguments<br>
+response+<br>
+status
+
++ = optional
+
+Data Endpoints<br>
+data/{id}/delete [get]<br>
+data/{id}/json [get]<br>
+data/{id}/fields [get]<br>
+
