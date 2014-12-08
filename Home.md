@@ -2,7 +2,7 @@ Welcome to the pysalREST documentation.  This is documentation of the API, desig
 
 Procedure Endpoints
 
-methods*
+methods*<br>
 links*
 data*
 arguments*
