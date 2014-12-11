@@ -18,3 +18,5 @@ Data Endpoints<br>
 data/{id}/delete [get]<br>
 data/{id}/json [get]<br>
 data/{id}/fields [get]<br>
+
+PySALREST data/{id}  [get]  -implicit list fields
