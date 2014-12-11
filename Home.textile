@@ -14,7 +14,7 @@ error*
 
 &nbsp;* = optional
 
-Data Endpoints<br>
+<h2>Data Endpoints</h2><br>
 data/{id}/delete [get]<br>
 data/{id}/json [get]<br>
 data/{id}/fields [get]<br>
