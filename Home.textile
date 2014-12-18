@@ -4,13 +4,14 @@ Procedure Endpoints
 
 methods*<br>
 links*<br>
+doc_href*<br> (If we are making the implicit identification of endpoints a function of the links key, but still want to provide traversability to the documentation, we need to store a docs link under a different key.)
 data*<br>
 arguments<br>
 &nbsp;&nbsp;optional_arguments*<br>
 &nbsp;&nbsp;required_arguments<br>
 response*<br>
 status<br>
-error*
+error*  (Is it not more suitable to have error sit within status?  We return either 'status':'success' or 'status':'error'?)
 
 &nbsp;* = optional
 
