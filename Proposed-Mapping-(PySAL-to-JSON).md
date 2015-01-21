@@ -3,9 +3,9 @@ The idea here is to store the mapping from PySAL types to JSON types (where poss
 
 | Python Type                     | JSON Type | Fallback Type |
 |---------------------------------|-----------|---------------|
-| int                             | number    |               |
-| float                           | number    |               |
-| np.numeric                      | number    |               |
+| int                             | integer   |               |
+| float                           | float     |               |
+| np.numeric                      | float     |               |
 | string                          | string    |               |
 | boolean                         | boolean   |               |
 | ndarray (n,1)                   | array     |               |
