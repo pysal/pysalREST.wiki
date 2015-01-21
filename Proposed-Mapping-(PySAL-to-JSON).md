@@ -10,7 +10,8 @@ The idea here is to store the mapping from PySAL types to JSON types (where poss
 | boolean                         | boolean   |               |
 | ndarray (n,1)                   | array     |               |
 | ndarray(n,n) or (n,k)           |           | matrix        |
-| ndarray (higher dimensionality) |           | ndarray       |
 | dict                            | object    |               |
 | None                            | null      |               |
 | W Object                        |           | W             |
+|---------------------------------|-----------|---------------|
+| ndarray (higher dimensionality) |           | ndarray       |
