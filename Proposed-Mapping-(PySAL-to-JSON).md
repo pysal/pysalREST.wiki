@@ -11,7 +11,6 @@ The idea here is to store the mapping from PySAL types to JSON types (where poss
 | ndarray (n,1)                   | array     |               |
 | ndarray(n,n) or (n,k)           |           | matrix        |
 | dict                            | object    |               |
-| None                            | null      |               |
 | W Object                        |           | W             |
 |---------------------------------|-----------|---------------|
 | ndarray (higher dimensionality) |           | ndarray       |
