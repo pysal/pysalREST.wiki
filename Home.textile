@@ -9,6 +9,8 @@ data*<br>
 arguments<br>
 &nbsp;&nbsp;optional_arguments*<br>
 &nbsp;&nbsp;required_arguments<br>
+&nbsp;&nbsp;layout_arguments<br>
+
 response*<br>
 status<br>
 error*  (Is it not more suitable to have error sit within status?  We return either 'status':'success' or 'status':'error'?)
