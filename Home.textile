@@ -1,26 +1,65 @@
-Welcome to the pysalREST documentation.  This is documentation of the API, design decisions, etc.
-
+Welcome to the pysalREST documentation. This is documentation of the API, design decisions, etc.
 Procedure Endpoints
 
-methods*<br>
-links*<br>
-doc_href*<br> (If we are making the implicit identification of endpoints a function of the links key, but still want to provide traversability to the documentation, we need to store a docs link under a different key.)
-data*<br>
-arguments<br>
-&nbsp;&nbsp;optional_arguments*<br>
-&nbsp;&nbsp;required_arguments<br>
-&nbsp;&nbsp;layout_arguments*<br>
+name   - name of the service
+methods - array with “POST” and optional “GET” (POST is required) (later maybe put/delete/)
+links* - array of links
+	href - actual url to other service doc_href* -  href to documentation html *** explain that (If we are making the implicit identification of endpoints a function of the links key, but still want to provide traversability to the documentation, we need to store a docs link under a different key.) data* (*** i don’t support that, not sure what this is for. data goes in via the arguments ***)
 
-response*<br>
-status<br>
-error*  (Is it not more suitable to have error sit within status?  We return either 'status':'success' or 'status':'error'?)
+(*** one argument should be expiration, seconds until which the results are available ***)
+ arguments - list of arguments that can be used with the methods announced under methods      required_arguments - list of arguments   (*** do we need at least one required argument?)
+	name	- name and main key for an argument (all subelements are required)
+		chain_name (string)	- alternative key to be used for chaining services (url)
+		description (string)	- short description of the parameter
+		type	(string)		- string that describes the unique type
+	name1….. name and its subelements can appear n number of times
 
-&nbsp;* = optional
+  optional_arguments*
+	“name”	- name and main key for an argument (all subelements are required)
+		chain_name (string)	- alternative key to be used for chaining services (url)
+		description (string)	- short description of the parameter
+		type	(string)		- string that describes the unique type
+		default (string)		- default value for the argument
+	name1….. name and its subelements can appear n number of times
+   layout_arguments*
+	width	- argument for the width of the widget
+		chain_name (string)	- normally “width_href” which has the url to a width supplied
+		description (string)	- “width of the widget”
+		type (string)		- “integer”
+		default (string)		- “300”
+	height	- argument for the width of the widget
+		chain_name (string)	- normally “height_href” which has the url to a height supplied
+		description (string)	- “height of the widget”
+		type (string)		- “integer”
+		default (string)		- “300”
+(*** the x_pos, y_pos, z_index should maybe not be required, however, if someone wants them it would be difficult to get them in, so i added them here, even though there is some overhead ***)
+	x_pos	- argument for the x_position of the widget
+		chain_name (string)	- normally “x_pos_href” which has the url to a height supplied
+		description (string)	- “position from the left border of the element on the dashboard”
+		type (string)		- “integer”
+		default (string)		- “200”
+	y_pos	- argument for the y_position of the widget
+		chain_name (string)	- normally “y_pos_href” which has the url to a height supplied
+		description (string)	- “position from the top border of the element on the dashboard”
+		type (string)		- “integer”
+		default (string)		- “200”
+	z_index	- argument for the z_index of the widget
+		chain_name (string)	- normally “z_index_href” which has the url to a height supplied
+		description (string)	- “order of the elements on the dashboard”
+		type (string)		- “integer”
+		default (string)		- “200”
+	name1….. name and its subelements can appear n number of times	
+	 response*
+	“name”	- name and main key for an response (all subelements are required and the server has to announce them)
+		chain_name (string)	- alternative key to be used for chaining services (url)
+		expiration (word)	- returns the time in seconds that a result is available (only positive values are allowed, 0 means indefinitely)
+		description (string)	- short description of the parameter
+		type	(string)		- string that describes the unique type
+	name1….. name and its subelements can appear n number of times
+ status - either “success” or “error” - if the result is error an error key will be returned, no other keys can be returned at the same time error* - error message of the service
+ * = optional
 
-<h2>Data Endpoints</h2><br>
-data/{id}/delete [get]<br>
-data/{id}/json [get]<br>
-data/{id}/fields [get]<br>
-
-PySALREST data/{id}  [get]  -implicit list fields
-PySALREST /data/{id}/{attribute} [get] - gets an attribute as a vector, scalar, string, etc.
+Data Endpoints
+ data/{id}/raw [get] data/{id}/json [get] data/{id}/fields [get]
+data/{id} [delete] 
+PySALREST data/{id} [get] -implicit list fields PySALREST /data/{id}/{attribute} [get] – gets an attribute as a vector, scalar, string, etc.
