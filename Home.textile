@@ -1,4 +1,4 @@
-Welcome to the pysalREST documentation. This is documentation of the API, design decisions, etc.
+<pre>Welcome to the pysalREST documentation. This is documentation of the API, design decisions, etc.
 Procedure Endpoints
 
 name   - name of the service
@@ -63,3 +63,4 @@ Data Endpoints
  data/{id}/raw [get] data/{id}/json [get] data/{id}/fields [get]
 data/{id} [delete] 
 PySALREST data/{id} [get] -implicit list fields PySALREST /data/{id}/{attribute} [get] – gets an attribute as a vector, scalar, string, etc.
+</pre>
