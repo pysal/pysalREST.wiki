@@ -2,25 +2,36 @@
 Procedure Endpoints
 
 name   - name of the service
-methods - array with “POST” and optional “GET” (POST is required) (later maybe put/delete/)
+methods - [HTTP Verbs] array with “POST” and optional “GET” (POST is required) (later maybe put/delete/)
 links* - array of links
-	href - actual url to other service doc_href* -  href to documentation html *** explain that (If we are making the implicit identification of endpoints a function of the links key, but still want to provide traversability to the documentation, we need to store a docs link under a different key.) data* (*** i don’t support that, not sure what this is for. data goes in via the arguments ***)
-
-(*** one argument should be expiration, seconds until which the results are available ***)
- arguments - list of arguments that can be used with the methods announced under methods      required_arguments - list of arguments   (*** do we need at least one required argument?)
-	name	- name and main key for an argument (all subelements are required)
+        name - the name of the links (J: Look at some other RESTful services)
+	href - actual url to other service
+doc_href* - to the documentation  (J: Does this belong in the links array?)
+ arguments* - list of arguments that can be used with the methods announced under methods   
+ [
+ 'name':{
 		chain_name (string)	- alternative key to be used for chaining services (url)
 		description (string)	- short description of the parameter
-		type	(string)		- string that describes the unique type
-	name1….. name and its subelements can appear n number of times
+		type (string)		- string that describes the unique type
+		default* (string)	- default value for the argument
+                options* (JSON) - map of options and their associated values, e.g. 'r' : 'row_standardize'
+    }, 
+ 'name_1':{},
+ 'name_2':{}
+ ]
+server_arguments* - 
+ [
+ 'callback': {
+        'description' (string) - short description of the callback and the usage
+        'type' (string) - 'persistent', 'transient'
+        '' - 
+ },
+ 'polling': {}
+ ] 
+ * = optional
 
-  optional_arguments*
-	“name”	- name and main key for an argument (all subelements are required)
-		chain_name (string)	- alternative key to be used for chaining services (url)
-		description (string)	- short description of the parameter
-		type	(string)		- string that describes the unique type
-		default (string)		- default value for the argument
-	name1….. name and its subelements can appear n number of times
+
+
    layout_arguments*
 	width	- argument for the width of the widget
 		chain_name (string)	- normally “width_href” which has the url to a width supplied
@@ -52,15 +63,11 @@ links* - array of links
 	 response*
 	“name”	- name and main key for an response (all subelements are required and the server has to announce them)
 		chain_name (string)	- alternative key to be used for chaining services (url)
-		expiration (word)	- returns the time in seconds that a result is available (only positive values are allowed, 0 means indefinitely)
 		description (string)	- short description of the parameter
 		type	(string)		- string that describes the unique type
 	name1….. name and its subelements can appear n number of times
  status - either “success” or “error” - if the result is error an error key will be returned, no other keys can be returned at the same time error* - error message of the service
- * = optional
 
 Data Endpoints
- data/{id}/raw [get] data/{id}/json [get] data/{id}/fields [get]
-data/{id} [delete] 
-PySALREST data/{id} [get] -implicit list fields PySALREST /data/{id}/{attribute} [get] – gets an attribute as a vector, scalar, string, etc.
+Expiration is managed by the data service.
 </pre>
